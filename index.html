@@ -347,5 +347,7 @@ document.getElementById('nx').onclick=e=>{e.stopPropagation();show(i+1)};documen
 function fsT(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
 document.getElementById('fs').onclick=e=>{e.stopPropagation();fsT()};
 let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX);addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)show(d<0?i+1:i-1);x0=null});
+let fsDone=false;function autoFS(){if(fsDone)return;fsDone=true;if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});}
+addEventListener('keydown',autoFS,true);addEventListener('pointerdown',autoFS,true);
 S[0].classList.add('on');const h=parseInt(location.hash.slice(1));show(h?h-1:0);
 </script></body></html>
